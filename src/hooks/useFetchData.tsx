@@ -1,23 +1,47 @@
 import { useEffect, useState } from 'react';
 import { type OpenMeteoResponse } from '../types/DashboardTypes';
 
-export default function useFetchData() : OpenMeteoResponse | null { 
-    const URL = 'https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m&timezone=America%2FChicago';
-    const [data, setData] = useState<OpenMeteoResponse | null>(null);
-    useEffect(()=>{
-        const fetchData = async () => {
-            try{
-                const respuesta = await fetch(URL);
-                if (!respuesta.ok){
-                    throw new Error(`HTTP error! status: ${respuesta.status}`);
-                }
-                const resultado: OpenMeteoResponse = await respuesta.json();
-                setData(resultado);
-            }catch (error) {
-                console.error("Error fetching data:", error);
-            }
-        };
-        fetchData();
-    },[]);
-    return data;
+type FetchState<T> = {
+  data: T | null;
+  loading: boolean;
+  error: Error | null;
+};
+
+export default function useFetchData() {
+  const URL =
+    'https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m&timezone=America%2FChicago';
+
+  const [state, setState] = useState<FetchState<OpenMeteoResponse>>({
+    data: null,
+    loading: true,
+    error: null,
+  });
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const res = await fetch(URL);
+        if (!res.ok) throw new Error(`Error HTTP: ${res.status}`);
+
+        const json: OpenMeteoResponse = await res.json();
+
+        setState({
+          data: json,
+          loading: false,
+          error: null,
+        });
+
+      } catch (err) {
+        setState({
+          data: null,
+          loading: false,
+          error: err as Error,
+        });
+      }
+    };
+
+    fetchData();
+  }, []);
+
+  return state; // ← Regresamos {data, loading, error}
 }
