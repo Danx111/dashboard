@@ -4,11 +4,20 @@ import AlertUI from './components/AlertUI';
 import SelectorUI from './components/SelectorUI';
 import IndicatorUI from './components/IndicatorUI';
 import useFetchData from './hooks/useFetchData';
+import TableUI from './components/TableUI';
+import ChartUI from './components/ChartUI';
 
-import './App.css'
+import './App.css';
 
 function App() {
     const { data, loading, error } = useFetchData();
+
+    if (!data) return null
+    const hourlyTimes = data?.hourly?.time || [];
+    const hourlyTemps = data?.hourly?.temperature_2m || [];
+    const hourlyHumidity = data?.hourly?.relative_humidity_2m || [];
+
+    const hourlyWind = data?.hourly?.wind_speed_10m || [];
 
     return (
         <Grid container spacing={5} justifyContent="center" alignItems="center">
@@ -76,12 +85,7 @@ function App() {
 
             </Grid>
 
-            {/* Gráfico */}
-            <Grid sx={{ display: { xs: "none", md: "block" } }}>Elemento: Grafico</Grid>
-
-            {/* Tabla */}
-            <Grid sx={{ display: { xs: "none", md: "block" } }}>Elemento: Tabla</Grid>
-
+            {/* Gráfico */} <Grid sx={{ display: { xs: "none", md: "block" } }}> <ChartUI data={data} /> </Grid> {/* Tabla */} <Grid sx={{ display: { xs: "none", md: "block" } }}><TableUI data={data} /></Grid>
             {/* Información adicional */}
             <Grid size={{ xs: 12, md: 12 }}>Elemento: Información adicional</Grid>
 
