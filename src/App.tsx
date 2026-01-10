@@ -90,8 +90,8 @@ function App() {
             /> </Grid>
             {/* Tabla */}
             <Grid sx={{ display: { xs: "none", md: "block" } }}><TableUI data={data} /></Grid>
-            {/* Información adicional */}
-            <Grid size={{ xs: 12, md: 12 }}>Elemento: Información adicional</Grid>
+            {/* Información adicional 
+            <Grid size={{ xs: 12, md: 12 }}>Elemento: Información adicional</Grid>*/}
 
         </Grid>
     );
